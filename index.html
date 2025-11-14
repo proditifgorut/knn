@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritma K-Nearest Neighbors (KNN)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Algoritma K-Nearest Neighbors (KNN)</h1>
+        <p class="subtitle">Klasifikasi dengan Perhitungan Step by Step</p>
+
+        <div class="section algorithm-explanation">
+            <h2>📚 Penjelasan Algoritma KNN</h2>
+            <div class="explanation-content">
+                <p><strong>K-Nearest Neighbors (KNN)</strong> adalah algoritma machine learning supervised yang digunakan untuk klasifikasi dan regresi. Algoritma ini bekerja dengan mencari K data training yang paling dekat dengan data testing, kemudian menentukan kelas berdasarkan voting mayoritas.</p>
+                
+                <h3>🔢 Langkah-Langkah Algoritma KNN:</h3>
+                <ol class="steps-list">
+                    <li>
+                        <strong>Tentukan nilai K</strong>
+                        <p>K adalah jumlah tetangga terdekat yang akan dipertimbangkan. Nilai K biasanya ganjil untuk menghindari tie (seri) dalam voting.</p>
+                    </li>
+                    <li>
+                        <strong>Hitung jarak antara data testing dengan semua data training</strong>
+                        <p>Menggunakan rumus <strong>Euclidean Distance</strong>:</p>
+                        <div class="formula-box">
+                            d = √[(x₂ - x₁)² + (y₂ - y₁)²]
+                        </div>
+                        <p>Dimana:</p>
+                        <ul>
+                            <li>(x₁, y₁) = koordinat data training</li>
+                            <li>(x₂, y₂) = koordinat data testing</li>
+                            <li>d = jarak Euclidean</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Urutkan jarak dari yang terkecil ke terbesar</strong>
+                        <p>Data training dengan jarak terkecil adalah yang paling mirip dengan data testing.</p>
+                    </li>
+                    <li>
+                        <strong>Pilih K tetangga terdekat</strong>
+                        <p>Ambil K data pertama dari hasil pengurutan (K data dengan jarak terkecil).</p>
+                    </li>
+                    <li>
+                        <strong>Lakukan voting kelas</strong>
+                        <p>Hitung jumlah kemunculan setiap kelas dari K tetangga terdekat.</p>
+                    </li>
+                    <li>
+                        <strong>Tentukan kelas prediksi</strong>
+                        <p>Kelas dengan jumlah voting terbanyak menjadi hasil prediksi untuk data testing.</p>
+                    </li>
+                </ol>
+
+                <h3>📊 Contoh Perhitungan Manual:</h3>
+                <div class="example-box">
+                    <p><strong>Data Training:</strong></p>
+                    <ul>
+                        <li>Data 1: (2, 3) → Kelas A</li>
+                        <li>Data 2: (3, 4) → Kelas A</li>
+                        <li>Data 3: (7, 8) → Kelas B</li>
+                        <li>Data 4: (8, 9) → Kelas B</li>
+                    </ul>
+                    
+                    <p><strong>Data Testing:</strong> (5, 5)</p>
+                    <p><strong>Nilai K:</strong> 3</p>
+                    
+                    <p><strong>Perhitungan Jarak:</strong></p>
+                    <div class="calculation">
+                        <p>d₁ = √[(2-5)² + (3-5)²] = √[9 + 4] = √13 = 3.606</p>
+                        <p>d₂ = √[(3-5)² + (4-5)²] = √[4 + 1] = √5 = 2.236</p>
+                        <p>d₃ = √[(7-5)² + (8-5)²] = √[4 + 9] = √13 = 3.606</p>
+                        <p>d₄ = √[(8-5)² + (9-5)²] = √[9 + 16] = √25 = 5.000</p>
+                    </div>
+                    
+                    <p><strong>Pengurutan:</strong></p>
+                    <ol>
+                        <li>Data 2: 2.236 → Kelas A ✓</li>
+                        <li>Data 1: 3.606 → Kelas A ✓</li>
+                        <li>Data 3: 3.606 → Kelas B ✓</li>
+                        <li>Data 4: 5.000 → Kelas B</li>
+                    </ol>
+                    
+                    <p><strong>K=3 Tetangga Terdekat:</strong> Data 2, Data 1, Data 3</p>
+                    
+                    <p><strong>Voting:</strong></p>
+                    <ul>
+                        <li>Kelas A: 2 vote</li>
+                        <li>Kelas B: 1 vote</li>
+                    </ul>
+                    
+                    <p class="result-highlight"><strong>Hasil Prediksi: KELAS A</strong> (mayoritas voting)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Data Training</h2>
+            <div id="trainingData">
+                <table id="trainingTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Fitur 1 (X1)</th>
+                            <th>Fitur 2 (X2)</th>
+                            <th>Kelas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainingBody">
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="addTrainingData()">Tambah Data</button>
+            <button onclick="resetTrainingData()">Reset Data</button>
+        </div>
+
+        <div class="section">
+            <h2>Data Testing</h2>
+            <div class="input-group">
+                <label>Fitur 1 (X1):</label>
+                <input type="number" id="testX1" step="0.1" value="5">
+            </div>
+            <div class="input-group">
+                <label>Fitur 2 (X2):</label>
+                <input type="number" id="testX2" step="0.1" value="5">
+            </div>
+            <div class="input-group">
+                <label>Nilai K:</label>
+                <input type="number" id="kValue" min="1" value="3">
+            </div>
+            <button onclick="calculateKNN()" class="btn-primary">Hitung KNN</button>
+        </div>
+
+        <div id="results" class="section" style="display: none;">
+            <h2>Hasil Perhitungan Step by Step</h2>
+            <div id="stepsContainer"></div>
+        </div>
+
+        <div id="visualization" class="section" style="display: none;">
+            <h2>Visualisasi</h2>
+            <canvas id="chart" width="600" height="600"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
